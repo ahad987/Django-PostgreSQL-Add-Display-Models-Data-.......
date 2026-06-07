@@ -1,0 +1,57 @@
+{% extends 'master/base.html' %}
+
+{% block main %}
+  <h2>Product List for 
+  {% if filter_data %}
+  {{filter_data}}
+  {% else %}
+  All Products
+  {% endif %}
+    </h2>
+
+  <form method="get">
+    <select name="flt_option">
+      <option value="">All</option>
+      <option value="Available" 
+      {% if filter_data == "Available" %}
+        selected
+      {% endif %}
+        >Available</option>
+      <option value="Out of Stock" 
+      {% if filter_data == "Out of Stock" %}
+        selected
+      {% endif %}
+        >Out of Stock</option>
+    </select>
+    <button type="submit">OK</button>
+    <a href="{% url 'product' %}">Clear</a>
+  </form>
+  <br>
+  <table>
+    <tr>
+      <th>SN</th>
+      <th>Image</th>
+      <th>Product Name</th>
+      <th>Category</th>
+      <th>Price</th>
+      <th>Quantity</th>
+      <th>Statu</th>
+      <th> Created At</th>
+    </tr>
+
+    {% for p in data %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>
+          <img src="{{p.image.url}}" height="50px" />
+        </td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.category }}</td>
+        <td>{{ p.price }}</td>
+        <td>{{ p.qty }}</td>
+        <td>{{ p.status }}</td>
+        <td>{{ p.created_at }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

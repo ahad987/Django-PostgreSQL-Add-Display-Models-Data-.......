@@ -1,0 +1,47 @@
+{% extends 'master/base.html' %}
+
+{% block main %}
+  <h2>All Product List</h2>
+
+  <form method="get">
+    <input type="text" placeholder="Search.." name="search" />
+    <button type="submit">Search</button>
+    <a href="{% url 'home' %}">Clear</a>
+  </form>
+  <br>
+
+  <p> Price Range</p>
+  <form method="get">
+    <input type="number" placeholder="Min Price" name="min_price" />
+    <input type="number" placeholder="Max Price" name="max_price" />
+    <button type="submit">Show Result</button>
+    <a href="{% url 'home' %}">Clear</a>
+  </form>
+  <br>
+  
+  <table>
+    <tr>
+      <th>SN</th>
+      <th>Image</th>
+      <th>Product Name</th>
+      <th>Category</th>
+      <th>Price</th>
+      <th>Quantity</th>
+      <th>Statu</th>
+    </tr>
+
+    {% for p in data %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>
+          <img src="{{ p.image.url }}" height="50" />
+        </td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.category }}</td>
+        <td>{{ p.price }}</td>
+        <td>{{ p.qty }}</td>
+        <td>{{ p.status }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}
